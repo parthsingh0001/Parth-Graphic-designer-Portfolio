@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { portfolioContent } from '@/src/data/content';
 import { Magnetic } from '@/src/components/Magnetic';
+import { ToolIcon } from '@/src/components/ToolIcon';
 import {
   Dialog,
   DialogContent,
@@ -359,38 +360,193 @@ export function ResumeSection() {
               )}
             </div>
 
-            <div className="space-y-6">
-              {resume.skills.map((group) => (
-                <div key={group.label} className="space-y-2.5">
-                  <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                    {group.label}
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((skill) => {
-                      const isSelected = activeSkill === skill;
-                      return (
-                        <button
-                          key={skill}
-                          type="button"
-                          aria-pressed={isSelected}
-                          onClick={() =>
-                            setActiveSkill((prev) =>
-                              prev === skill ? null : skill,
-                            )
-                          }
-                          className={`min-h-[36px] rounded-lg border px-3.5 py-1.5 text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                            isSelected
-                              ? 'border-foreground/25 bg-[hsl(var(--lime))] font-medium text-foreground'
-                              : 'border-border bg-card/50 text-foreground/90 hover:border-primary/60 hover:bg-card'
-                          }`}
-                        >
-                          {skill}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
+            <div className="space-y-7">
+              {(() => {
+                const orderedGroups = [...resume.skills].sort((a, b) => {
+                  if (a.label === 'Tools') return -1;
+                  if (b.label === 'Tools') return 1;
+                  return 0;
+                });
+
+                const toolMeta: Record<
+                  string,
+                  { displayName: string; focus: string; accentGlow: string }
+                > = {
+                  'Adobe Illustrator': {
+                    displayName: 'Adobe Illustrator',
+                    focus: 'Vector & Brand Marks',
+                    accentGlow: 'group-hover:border-[#FF9A00]/55',
+                  },
+                  Figma: {
+                    displayName: 'Figma',
+                    focus: 'UI Systems & Prototypes',
+                    accentGlow: 'group-hover:border-[#A259FF]/55',
+                  },
+                  Framer: {
+                    displayName: 'Framer',
+                    focus: 'Interactive Web & Motion',
+                    accentGlow: 'group-hover:border-foreground/45',
+                  },
+                  Affinity: {
+                    displayName: 'Affinity',
+                    focus: 'Print & Packaging Craft',
+                    accentGlow: 'group-hover:border-[#38BDF8]/60',
+                  },
+                  'Canva (Brand Certified)': {
+                    displayName: 'Canva',
+                    focus: 'Brand Certified Templates',
+                    accentGlow: 'group-hover:border-[#00C4CC]/60',
+                  },
+                };
+
+                return orderedGroups.map((group) => {
+                  if (group.label === 'Tools') {
+                    return (
+                      <div key={group.label} className="space-y-3">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-secondary">
+                            Software & Creative Tools
+                          </h4>
+                          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+                            0{group.items.length} core apps
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                          {group.items.map((skill, idx) => {
+                            const isSelected = activeSkill === skill;
+                            const meta = toolMeta[skill] ?? {
+                              displayName: skill,
+                              focus: 'Studio Workflow',
+                              accentGlow: 'group-hover:border-primary/50',
+                            };
+                            const roleCount = resume.experience.filter((exp) =>
+                              exp.skillsUsed.includes(skill),
+                            ).length;
+                            const isLastWide =
+                              group.items.length % 2 === 1 &&
+                              idx === group.items.length - 1;
+
+                            return (
+                              <button
+                                key={skill}
+                                type="button"
+                                aria-pressed={isSelected}
+                                onClick={() =>
+                                  setActiveSkill((prev) =>
+                                    prev === skill ? null : skill,
+                                  )
+                                }
+                                className={`group relative flex items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-all duration-200 ease-editorial hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                                  isLastWide ? 'sm:col-span-2' : ''
+                                } ${
+                                  isSelected
+                                    ? 'glass-surface-navy border-[hsl(var(--lime)/0.7)] text-white shadow-[0_16px_34px_-14px_rgba(11,26,92,0.5)]'
+                                    : `glass-surface text-foreground ${meta.accentGlow}`
+                                }`}
+                              >
+                                <div
+                                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-[0_6px_16px_-6px_rgba(11,15,20,0.22)] ring-1 transition-transform duration-200 ease-editorial group-hover:scale-105 ${
+                                    isSelected
+                                      ? 'bg-white ring-white/25'
+                                      : 'bg-white/90 ring-black/5'
+                                  }`}
+                                >
+                                  <ToolIcon name={skill} className="h-7 w-7" />
+                                </div>
+
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-center gap-2">
+                                    <span
+                                      className={`truncate text-sm font-semibold tracking-tight ${
+                                        isSelected ? 'text-white' : 'text-foreground'
+                                      }`}
+                                    >
+                                      {meta.displayName}
+                                    </span>
+                                  </div>
+                                  <p
+                                    className={`mt-0.5 truncate text-xs ${
+                                      isSelected
+                                        ? 'text-white/75'
+                                        : 'text-muted-foreground'
+                                    }`}
+                                  >
+                                    <span>{meta.focus}</span>
+                                    <span aria-hidden="true"> · </span>
+                                    <span
+                                      className={`tabular-nums ${
+                                        isSelected
+                                          ? 'font-medium text-[hsl(var(--lime))]'
+                                          : 'text-secondary/80'
+                                      }`}
+                                    >
+                                      {roleCount} {roleCount === 1 ? 'role' : 'roles'}
+                                    </span>
+                                  </p>
+                                </div>
+
+                                <span
+                                  aria-hidden="true"
+                                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${
+                                    isSelected
+                                      ? 'bg-[hsl(var(--lime))] text-foreground'
+                                      : 'text-muted-foreground/70 group-hover:bg-primary/10 group-hover:text-primary'
+                                  }`}
+                                >
+                                  {isSelected ? (
+                                    <Check className="h-3.5 w-3.5" strokeWidth={2.25} />
+                                  ) : (
+                                    <ArrowUpRight
+                                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                      strokeWidth={1.75}
+                                    />
+                                  )}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <div
+                      key={group.label}
+                      className="space-y-2.5 border-t border-border/50 pt-5"
+                    >
+                      <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                        {group.label}
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {group.items.map((skill) => {
+                          const isSelected = activeSkill === skill;
+                          return (
+                            <button
+                              key={skill}
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() =>
+                                setActiveSkill((prev) =>
+                                  prev === skill ? null : skill,
+                                )
+                              }
+                              className={`inline-flex min-h-[38px] items-center whitespace-nowrap shrink-0 rounded-lg border px-3.5 py-1.5 text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                                isSelected
+                                  ? 'border-foreground/25 bg-[hsl(var(--lime))] font-medium text-foreground shadow-sm'
+                                  : 'border-border bg-card/65 text-foreground/90 hover:border-primary/60 hover:bg-card'
+                              }`}
+                            >
+                              {skill}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                });
+              })()}
             </div>
 
             {/* Live Skill Trace Readout */}
