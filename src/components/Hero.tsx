@@ -110,13 +110,13 @@ export function Hero({ onPortraitReady }: HeroProps) {
                 duration: prefersReducedMotion ? 0 : 0.65,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mb-6 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground md:text-[12px]"
+              className="mb-6 font-sans text-[16px] font-bold uppercase tracking-[0.14em] text-muted-foreground"
             >
               {hero.eyebrow}
             </motion.p>
 
-            <h1 className="font-display text-[clamp(3.5rem,8.5vw,8.75rem)] leading-[0.94] tracking-tight text-foreground text-balance">
-            <span className="block overflow-hidden pb-1">
+            <h1 className="font-display text-[clamp(3.5rem,8.5vw,8.75rem)] leading-[1.08] tracking-tight text-foreground text-balance">
+            <span className="block overflow-hidden pb-5 -mb-3">
               <motion.span
                 initial={
                   prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: '100%' }
@@ -127,13 +127,13 @@ export function Hero({ onPortraitReady }: HeroProps) {
                   delay: prefersReducedMotion ? 0 : 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="block text-[116px] font-bold"
+                className="block text-[116px] font-bold leading-[1.08]"
               >
                 {hero.headlineLineOne}
               </motion.span>
             </span>
 
-            <span className="block overflow-hidden pb-2">
+            <span className="block overflow-hidden pb-5">
               <motion.span
                 initial={
                   prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: '100%' }
@@ -144,13 +144,13 @@ export function Hero({ onPortraitReady }: HeroProps) {
                   delay: prefersReducedMotion ? 0 : 0.16,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="block text-[116px] font-bold"
+                className="block text-[116px] font-bold leading-[1.08]"
               >
                 {hero.headlineLineTwoPrefix}
                 <span className="relative z-0 inline-block px-2 italic text-primary">
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-2 -z-10 h-[36%] rounded-sm bg-[hsl(var(--lime))]"
+                    className="absolute inset-x-0 bottom-3 -z-10 h-[34%] rounded-sm bg-[hsl(var(--lime))]"
                   />
                   {hero.headlineLineTwoAccent}
                 </span>

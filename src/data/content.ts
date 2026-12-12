@@ -221,7 +221,7 @@ export const portfolioContent: PortfolioContent = {
     email: 'parthsinghkarki@gmail.com',
     phone: '+91 95111 12491',
     linkedinUrl: 'https://www.linkedin.com/in/parth-singh-karki-762a45368/',
-    tagline: ['Quiet clarity.', 'Tactile craft.'],
+    tagline: ['Clear design for', 'thoughtful brands.'],
   },
   navigation: {
     skipToWorkLabel: 'Skip to work',
@@ -244,9 +244,9 @@ export const portfolioContent: PortfolioContent = {
   },
   hero: {
     eyebrow: 'Parth Singh Karki — Graphic Designer',
-    headlineLineOne: 'Quiet clarity,',
-    headlineLineTwoPrefix: 'tactile ',
-    headlineLineTwoAccent: 'craft.',
+    headlineLineOne: 'Clear design for',
+    headlineLineTwoPrefix: 'thoughtful ',
+    headlineLineTwoAccent: 'brands.',
     lead: 'I partner with thoughtful founders and studios to turn complex ideas into calm, human visual systems and digital experiences.',
     primaryCtaLabel: 'Explore my work',
     primaryCtaHref: '#work',
