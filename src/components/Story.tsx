@@ -78,22 +78,22 @@ export function Story() {
       <section
         id="story"
         aria-label={story.sectionLabel}
-        className="border-t border-border/60 py-[var(--section-space)]"
+        className="border-t border-white/10 bg-secondary py-[var(--section-space)] text-secondary-foreground"
       >
         <div className="editorial-container space-y-16">
           {story.chapters.map((chapter) => (
             <article key={chapter.number} className="grid gap-6 md:grid-cols-12">
               <div className="md:col-span-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[hsl(var(--lime))]">
                   {chapter.eyebrow}
                 </p>
               </div>
               <div className="space-y-4 md:col-span-8">
-                <h2 className="font-display text-[clamp(2.25rem,5vw,5rem)] leading-[1.02] tracking-tight text-foreground">
+                <h2 className="font-display text-[clamp(2.25rem,5vw,5rem)] leading-[1.02] tracking-tight text-white">
                   {chapter.titlePrefix}
-                  <span className="italic text-accent">{chapter.titleAccent}</span>
+                  <span className="italic text-[hsl(var(--lime))]">{chapter.titleAccent}</span>
                 </h2>
-                <p className="max-w-2xl text-base leading-[1.65] text-muted-foreground md:text-lg">
+                <p className="max-w-2xl text-base leading-[1.65] text-white/80 md:text-lg">
                   {chapter.body}
                 </p>
               </div>
@@ -103,10 +103,10 @@ export function Story() {
             <a
               href={story.ctaHref}
               onClick={handleScrollToWork}
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-foreground hover:text-accent"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-white hover:text-[hsl(var(--lime))]"
             >
               <span>{story.ctaLabel}</span>
-              <ArrowDownRight className="h-4 w-4 text-accent" strokeWidth={1.5} />
+              <ArrowDownRight className="h-4 w-4 text-[hsl(var(--lime))]" strokeWidth={1.5} />
             </a>
           </div>
         </div>
@@ -119,21 +119,21 @@ export function Story() {
       id="story"
       ref={sectionRef}
       aria-label={story.sectionLabel}
-      className="relative h-[280vh] border-t border-border/50"
+      className="relative h-[280vh] border-t border-white/10 bg-secondary text-secondary-foreground"
     >
       <div className="sticky top-0 flex min-h-screen flex-col justify-between overflow-hidden py-24 md:py-28">
-        {/* Shifting nocturnal aurora glows */}
+        {/* Shifting Navy/Royal/Lime glows */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
           <motion.div
             style={{ x: violetGlowX }}
-            className="aurora-glow-violet absolute left-[10%] top-[18%] h-[28rem] w-[28rem] rounded-full blur-3xl opacity-55"
+            className="absolute left-[10%] top-[18%] h-[28rem] w-[28rem] rounded-full bg-primary/30 blur-3xl"
           />
           <motion.div
             style={{ x: mintGlowX }}
-            className="aurora-glow-mint absolute bottom-[14%] right-[12%] h-[24rem] w-[24rem] rounded-full blur-3xl opacity-45"
+            className="absolute bottom-[14%] right-[12%] h-[24rem] w-[24rem] rounded-full bg-[hsl(var(--lime)/0.18)] blur-3xl"
           />
         </div>
 
@@ -141,7 +141,7 @@ export function Story() {
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             {/* Left chapter index 01 02 03 */}
             <div className="flex flex-row items-center gap-6 lg:col-span-3 lg:flex-col lg:items-start lg:gap-4">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/65">
                 {story.sectionLabel}
               </span>
               <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3">
@@ -153,19 +153,19 @@ export function Story() {
                       type="button"
                       onClick={() => jumpToChapter(idx)}
                       aria-current={isActive ? 'step' : undefined}
-                      className={`group inline-flex min-h-[40px] items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                      className={`group inline-flex min-h-[40px] items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--lime))] ${
                         isActive
-                          ? 'text-accent'
-                          : 'text-muted-foreground/60 hover:text-foreground'
+                          ? 'text-[hsl(var(--lime))]'
+                          : 'text-white/55 hover:text-white'
                       }`}
                     >
                       <span className="tabular-nums">{chapter.number}</span>
                       <span
                         aria-hidden="true"
-                        className={`hidden h-[1px] transition-all duration-300 lg:inline-block ${
+                        className={`hidden h-[1.5px] transition-all duration-300 lg:inline-block ${
                           isActive
-                            ? 'w-10 bg-aurora'
-                            : 'w-4 bg-border group-hover:w-7'
+                            ? 'w-10 bg-[hsl(var(--lime))]'
+                            : 'w-4 bg-white/25 group-hover:w-7'
                         }`}
                       />
                     </button>
@@ -188,16 +188,16 @@ export function Story() {
                   }}
                   className="flex flex-col justify-center"
                 >
-                  <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.14em] text-accent md:text-[12px]">
+                  <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.14em] text-[hsl(var(--lime))] md:text-[12px]">
                     {activeChapter.eyebrow}
                   </p>
-                  <h2 className="max-w-4xl font-display text-[clamp(2.25rem,5vw,5rem)] leading-[1.04] tracking-tight text-foreground text-balance">
+                  <h2 className="max-w-4xl font-display text-[clamp(2.25rem,5vw,5rem)] leading-[1.04] tracking-tight text-white text-balance">
                     {activeChapter.titlePrefix}
-                    <span className="italic text-accent">
+                    <span className="italic text-[hsl(var(--lime))]">
                       {activeChapter.titleAccent}
                     </span>
                   </h2>
-                  <p className="mt-6 max-w-2xl text-base leading-[1.65] text-muted-foreground md:text-lg">
+                  <p className="mt-6 max-w-2xl text-base leading-[1.65] text-white/80 md:text-lg">
                     {activeChapter.body}
                   </p>
                 </motion.article>
@@ -207,8 +207,8 @@ export function Story() {
         </div>
 
         {/* Bottom CTA to jump to Selected Work */}
-        <div className="editorial-container relative z-10 flex items-center justify-between border-t border-border/60 pt-6">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+        <div className="editorial-container relative z-10 flex items-center justify-between border-t border-white/15 pt-6">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/65 tabular-nums">
             Chapter {activeChapter.number} / 03
           </span>
 
@@ -216,11 +216,11 @@ export function Story() {
             <a
               href={story.ctaHref}
               onClick={handleScrollToWork}
-              className="group inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="glass-dark-pill group inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white transition-colors hover:text-[hsl(var(--lime))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--lime))]"
             >
               <span>{story.ctaLabel}</span>
               <ArrowDownRight
-                className="h-4 w-4 text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                className="h-4 w-4 text-[hsl(var(--lime))] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { useReducedMotion } from 'motion/react';
 
 interface Hero3DSceneProps {
@@ -43,12 +44,16 @@ function createEditorialCardTexture(
   const ctx = canvas.getContext('2d');
 
   if (ctx) {
-    // Dark editorial ink card surface
-    ctx.fillStyle = '#120f1e';
+    // Ink base card surface with subtle Navy depth gradient
+    const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    bgGrad.addColorStop(0, '#0B1A5C');
+    bgGrad.addColorStop(0.55, '#0B0F14');
+    bgGrad.addColorStop(1, '#0B0F14');
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // Subtle baseline & margin grid lines
-    ctx.strokeStyle = 'rgba(244, 240, 250, 0.08)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
     ctx.lineWidth = 1.5;
     for (let x = 48; x < canvas.width; x += 64) {
       ctx.beginPath();
@@ -64,7 +69,7 @@ function createEditorialCardTexture(
     }
 
     // Outer hairline frame
-    ctx.strokeStyle = 'rgba(244, 240, 250, 0.2)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
     ctx.lineWidth = 2;
     ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
 
@@ -87,24 +92,24 @@ function createEditorialCardTexture(
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Pantone-style color swatch strip at bottom
-    const swatches = [primaryCss, accentCss, '#f4f0fa'];
-    const swatchW = 122;
+    // Stacked 5-color palette swatch strip at bottom (Ink, Navy, Royal, Lime, White)
+    const swatches = ['#0B0F14', '#0B1A5C', primaryCss, accentCss, '#FFFFFF'];
+    const swatchW = 74;
     const swatchH = 92;
     const startX = 52;
     const startY = 470;
     swatches.forEach((col, i) => {
-      const sx = startX + i * (swatchW + 20);
+      const sx = startX + i * (swatchW + 9);
       ctx.fillStyle = col;
       ctx.fillRect(sx, startY, swatchW, swatchH);
-      ctx.strokeStyle = 'rgba(244, 240, 250, 0.25)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(sx, startY, swatchW, swatchH);
     });
 
-    ctx.fillStyle = 'rgba(244, 240, 250, 0.65)';
-    ctx.font = '500 15px monospace';
-    ctx.fillText('AURORA VIOLET    MINT SPARK      INK PAPER', 52, 590);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.font = '500 13px monospace';
+    ctx.fillText('INK   NAVY   ROYAL #2F5BFF   LIME #D4F53C   WHITE', 52, 590);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -149,9 +154,9 @@ export function Hero3DScene({ activeDiscipline }: Hero3DSceneProps) {
       return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
     })();
 
-    const primaryColor = readCssHslColor('--primary', '253 100% 71%');
-    const accentColor = readCssHslColor('--accent', '159 82% 72%');
-    const foregroundColor = readCssHslColor('--foreground', '260 47% 96%');
+    const primaryColor = readCssHslColor('--primary', '227 100% 59%');
+    const accentColor = readCssHslColor('--lime', '71 90% 60%');
+    const foregroundColor = readCssHslColor('--foreground', '213 29% 6%');
 
     const primaryCss = `#${primaryColor.getHexString()}`;
     const accentCss = `#${accentColor.getHexString()}`;
@@ -189,11 +194,11 @@ export function Hero3DScene({ activeDiscipline }: Hero3DSceneProps) {
     scene.environment = envRenderTarget.texture;
     pmremGenerator.dispose();
 
-    // 3-Point Warm/Cool Studio Lighting
+    // 3-Point Cool/Warm Studio Lighting calibrated for light backdrop
     const hemiLight = new THREE.HemisphereLight(
-      primaryColor.clone().lerp(foregroundColor, 0.4),
-      new THREE.Color(0x090711),
-      0.9,
+      primaryColor.clone().lerp(new THREE.Color(0xffffff), 0.65),
+      new THREE.Color(0xdce4ff),
+      1.15,
     );
     scene.add(hemiLight);
 
@@ -217,15 +222,15 @@ export function Hero3DScene({ activeDiscipline }: Hero3DSceneProps) {
 
     // Materials
     const brushedMetalMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0xd7d2e8),
-      metalness: 0.92,
-      roughness: 0.18,
+      color: new THREE.Color(0xc7d4f8),
+      metalness: 0.9,
+      roughness: 0.2,
       anisotropy: 0.8,
       clearcoat: 0.7,
     });
 
     const obsidianBarrelMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x181427),
+      color: new THREE.Color(0x0b1a5c),
       metalness: 0.78,
       roughness: 0.28,
       clearcoat: 1.0,
@@ -263,7 +268,7 @@ export function Hero3DScene({ activeDiscipline }: Hero3DSceneProps) {
     const specimenTexture = createEditorialCardTexture(
       primaryCss,
       accentCss,
-      foregroundCss,
+      '#FFFFFF',
     );
     specimenTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
@@ -293,13 +298,15 @@ export function Hero3DScene({ activeDiscipline }: Hero3DSceneProps) {
     breatherHole.absarc(0, 0.18, 0.11, 0, Math.PI * 2, true);
     nibShape.holes.push(breatherHole);
 
-    const nibGeo = new THREE.ExtrudeGeometry(nibShape, {
+    const rawNibGeo = new THREE.ExtrudeGeometry(nibShape, {
       depth: 0.09,
       bevelEnabled: true,
       bevelThickness: 0.035,
       bevelSize: 0.03,
       bevelSegments: 4,
     });
+    const nibGeo = mergeVertices(rawNibGeo);
+    rawNibGeo.dispose();
     nibGeo.center();
     nibGeo.computeTangents();
     const nibMesh = new THREE.Mesh(nibGeo, brushedMetalMat);

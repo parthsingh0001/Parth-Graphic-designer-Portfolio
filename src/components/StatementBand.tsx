@@ -22,7 +22,7 @@ function RevealWord({ word, isAccent, progress, range }: RevealWordProps) {
     <motion.span
       style={{ opacity }}
       className={`inline-block mr-[0.26em] ${
-        isAccent ? 'italic text-accent' : 'text-foreground'
+        isAccent ? 'italic text-[hsl(var(--lime))]' : 'text-white'
       }`}
     >
       {word}
@@ -46,9 +46,18 @@ export function StatementBand() {
     <section
       ref={bandRef}
       aria-label="Design philosophy"
-      className="relative border-t border-border/50 py-[var(--section-space)]"
+      className="relative overflow-hidden border-t border-white/10 bg-[#0B0F14] py-[var(--section-space)] text-white"
     >
-      <div className="editorial-container flex flex-col items-center text-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute -left-24 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-secondary/70 blur-3xl" />
+        <div className="absolute -right-24 top-1/3 h-96 w-96 rounded-full bg-primary/25 blur-3xl" />
+        <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-[hsl(var(--lime)/0.14)] blur-3xl" />
+      </div>
+
+      <div className="editorial-container relative z-10 flex flex-col items-center text-center">
         <p className="max-w-5xl font-display text-[clamp(2.25rem,5vw,5rem)] leading-[1.08] tracking-tight text-balance">
           {statement.words.map((word, index) => {
             const isAccent = statement.accentWordIndices.includes(index);
@@ -57,7 +66,7 @@ export function StatementBand() {
                 <span
                   key={`${word}-${index}`}
                   className={`inline-block mr-[0.26em] ${
-                    isAccent ? 'italic text-accent' : 'text-foreground'
+                    isAccent ? 'italic text-[hsl(var(--lime))]' : 'text-white'
                   }`}
                 >
                   {word}
@@ -79,8 +88,8 @@ export function StatementBand() {
           })}
         </p>
 
-        <p className="mt-8 max-w-xl font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground md:text-[12px]">
-          <span className="mr-2 text-accent" aria-hidden="true">
+        <p className="mt-8 max-w-xl font-mono text-[11px] uppercase tracking-[0.14em] text-white/75 md:text-[12px]">
+          <span className="mr-2 text-[hsl(var(--lime))]" aria-hidden="true">
             ✦
           </span>
           {statement.caption}

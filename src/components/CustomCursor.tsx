@@ -79,8 +79,8 @@ export function CustomCursor() {
       }}
       className={`pointer-events-none fixed left-0 top-0 z-[70] rounded-full transition-colors duration-200 ${
         hoverInteractive
-          ? 'border border-accent/70 bg-primary/15 backdrop-blur-[1px]'
-          : 'bg-accent/90'
+          ? 'border border-primary/80 bg-[hsl(var(--lime)/0.28)] backdrop-blur-[1px]'
+          : 'bg-primary/90'
       }`}
     />
   );

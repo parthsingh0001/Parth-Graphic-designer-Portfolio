@@ -46,9 +46,10 @@ export function HeroBackgroundCanvas({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const primaryHsl = readTokenHsl('--primary', '253 100% 71%');
-    const accentHsl = readTokenHsl('--accent', '159 82% 72%');
-    const foregroundHsl = readTokenHsl('--foreground', '260 47% 96%');
+    const primaryHsl = readTokenHsl('--primary', '227 100% 59%');
+    const secondaryHsl = readTokenHsl('--secondary', '229 79% 20%');
+    const limeHsl = readTokenHsl('--lime', '71 90% 60%');
+    const foregroundHsl = readTokenHsl('--foreground', '213 29% 6%');
 
     let width = container.clientWidth;
     let height = container.clientHeight;
@@ -173,9 +174,9 @@ export function HeroBackgroundCanvas({
 
         ctx.strokeStyle =
           r === 0
-            ? `hsl(${primaryHsl} / 0.14)`
-            : `hsl(${accentHsl} / 0.11)`;
-        ctx.lineWidth = 1.25;
+            ? `hsl(${primaryHsl} / 0.22)`
+            : `hsl(${secondaryHsl} / 0.16)`;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
       }
 
@@ -189,8 +190,8 @@ export function HeroBackgroundCanvas({
           pointer.y,
           240,
         );
-        halo.addColorStop(0, `hsl(${primaryHsl} / 0.12)`);
-        halo.addColorStop(0.5, `hsl(${accentHsl} / 0.05)`);
+        halo.addColorStop(0, `hsl(${primaryHsl} / 0.14)`);
+        halo.addColorStop(0.55, `hsl(${limeHsl} / 0.22)`);
         halo.addColorStop(1, 'transparent');
         ctx.fillStyle = halo;
         ctx.fillRect(0, 0, width, height);
@@ -205,9 +206,9 @@ export function HeroBackgroundCanvas({
         ctx.beginPath();
         ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
         ctx.strokeStyle = rip.isAccent
-          ? `hsl(${accentHsl} / ${rip.alpha.toFixed(3)})`
+          ? `hsl(${secondaryHsl} / ${rip.alpha.toFixed(3)})`
           : `hsl(${primaryHsl} / ${rip.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 1.2;
         ctx.stroke();
 
         if (rip.alpha < 0.015 || rip.radius > rip.maxRadius) {
@@ -250,12 +251,12 @@ export function HeroBackgroundCanvas({
           const dy = p.y - q.y;
           const dist = Math.hypot(dx, dy);
           if (dist < linkDist) {
-            const alpha = (1 - dist / linkDist) * 0.14;
+            const alpha = (1 - dist / linkDist) * 0.16;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
             ctx.strokeStyle = `hsl(${foregroundHsl} / ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 0.7;
+            ctx.lineWidth = 0.75;
             ctx.stroke();
           }
         }
@@ -266,28 +267,34 @@ export function HeroBackgroundCanvas({
           const dyp = pointer.y - p.y;
           const distP = Math.hypot(dxp, dyp);
           if (distP < pointerDist) {
-            const alphaP = (1 - distP / pointerDist) * 0.28;
+            const alphaP = (1 - distP / pointerDist) * 0.32;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(pointer.x, pointer.y);
             ctx.strokeStyle = p.isAccent
-              ? `hsl(${accentHsl} / ${alphaP.toFixed(3)})`
+              ? `hsl(${secondaryHsl} / ${alphaP.toFixed(3)})`
               : `hsl(${primaryHsl} / ${alphaP.toFixed(3)})`;
-            ctx.lineWidth = 0.85;
+            ctx.lineWidth = 0.9;
             ctx.stroke();
           }
         }
 
-        // Draw particle dot
+        // Draw particle dot (Royal, Navy, and glowing Lime)
         const twinkle = prefersReducedMotion
-          ? 0.55
-          : 0.38 + Math.sin(time * 1.4 + p.phase) * 0.25;
+          ? 0.72
+          : 0.5 + Math.sin(time * 1.4 + p.phase) * 0.28;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.isAccent
-          ? `hsl(${accentHsl} / ${twinkle.toFixed(3)})`
-          : `hsl(${primaryHsl} / ${twinkle.toFixed(3)})`;
-        ctx.fill();
+        ctx.arc(p.x, p.y, p.isAccent ? p.radius * 1.25 : p.radius, 0, Math.PI * 2);
+        if (p.isAccent) {
+          ctx.fillStyle = `hsl(${limeHsl} / 0.95)`;
+          ctx.fill();
+          ctx.strokeStyle = `hsl(${secondaryHsl} / 0.45)`;
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = `hsl(${primaryHsl} / ${twinkle.toFixed(3)})`;
+          ctx.fill();
+        }
       }
     };
 

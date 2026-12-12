@@ -88,18 +88,24 @@ export function ResumeSection() {
     <section
       id="resume"
       aria-label="Resume and Experience"
-      className="border-t border-border/50 py-[var(--section-space)]"
+      className="border-t border-border/50 bg-[#EEF2FF]/55 py-[var(--section-space)]"
     >
       <div className="editorial-container">
         {/* Top Section Header + Interactive Actions */}
         <div className="mb-14 flex flex-col justify-between gap-6 border-b border-border pb-10 lg:flex-row lg:items-end">
           <div>
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground md:text-[12px]">
+            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-secondary md:text-[12px]">
               {resume.eyebrow}
             </p>
             <h2 className="font-display text-[clamp(2.25rem,5vw,4.75rem)] leading-[1.02] tracking-tight text-foreground">
               {resume.titlePrefix}
-              <span className="italic text-accent">{resume.titleAccent}</span>
+              <span className="relative z-0 inline-block px-1.5 italic text-primary">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-1 -z-10 h-[34%] rounded-sm bg-[hsl(var(--lime))]"
+                />
+                {resume.titleAccent}
+              </span>
             </h2>
             <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
               {person.name} · {resume.roleLine}
@@ -111,9 +117,9 @@ export function ResumeSection() {
               <button
                 type="button"
                 onClick={() => setCvModalOpen(true)}
-                className="inline-flex min-h-[48px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-border bg-card/60 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex min-h-[48px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full bg-secondary px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-secondary-foreground shadow-sm transition-colors hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <FileText className="h-4 w-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                <FileText className="h-4 w-4 text-[hsl(var(--lime))]" strokeWidth={1.75} aria-hidden="true" />
                 <span>Formatted CV</span>
               </button>
             </Magnetic>
@@ -122,9 +128,9 @@ export function ResumeSection() {
               <a
                 href={resume.fileUrl}
                 download="Parth_Singh_Karki_Resume.txt"
-                className="aurora-border-pill inline-flex min-h-[48px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full bg-card px-6 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-card/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex min-h-[48px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-primary-foreground shadow-sm transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <Download className="h-4 w-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                <Download className="h-4 w-4 text-[hsl(var(--lime))]" strokeWidth={1.75} aria-hidden="true" />
                 <span>{resume.downloadLabel}</span>
               </a>
             </Magnetic>
@@ -164,19 +170,19 @@ export function ResumeSection() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setSelectedRoleIndex(idx)}
-                    className={`group relative flex w-full flex-col gap-1.5 rounded-2xl border p-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    className={`group relative flex w-full flex-col gap-1.5 rounded-2xl border p-5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       isSelected
-                        ? 'border-accent/50 bg-card'
+                        ? 'glass-surface-navy text-secondary-foreground'
                         : matchesSkill
-                          ? 'border-primary/60 bg-card/70'
-                          : 'border-border bg-card/30 hover:bg-card/60'
+                          ? 'glass-surface-tint border-primary/45'
+                          : 'glass-surface hover:border-primary/40'
                     }`}
                   >
                     {isSelected && !prefersReducedMotion && (
                       <motion.span
                         layoutId="resume-active-role-glow"
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 rounded-2xl border border-accent/40"
+                        className="pointer-events-none absolute inset-0 rounded-2xl border border-[hsl(var(--lime)/0.55)]"
                         transition={{
                           duration: 0.35,
                           ease: [0.16, 1, 0.3, 1],
@@ -187,22 +193,36 @@ export function ResumeSection() {
                     <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em]">
                       <span
                         className={`tabular-nums ${
-                          isSelected ? 'text-accent' : 'text-muted-foreground'
+                          isSelected ? 'text-[hsl(var(--lime))]' : 'text-muted-foreground'
                         }`}
                       >
                         {job.index} · {job.location}
                       </span>
                       {matchesSkill && (
-                        <span className="text-[10px] text-primary">
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                            isSelected
+                              ? 'bg-[hsl(var(--lime))] text-foreground'
+                              : 'bg-primary/10 text-primary'
+                          }`}
+                        >
                           ✦ {activeSkill}
                         </span>
                       )}
                     </div>
 
-                    <span className="font-display text-2xl tracking-tight text-foreground">
+                    <span
+                      className={`font-display text-2xl tracking-tight ${
+                        isSelected ? 'text-white' : 'text-foreground'
+                      }`}
+                    >
                       {job.company}
                     </span>
-                    <span className="text-sm text-muted-foreground">
+                    <span
+                      className={`text-sm ${
+                        isSelected ? 'text-white/75' : 'text-muted-foreground'
+                      }`}
+                    >
                       {job.role} · {job.context}
                     </span>
                   </button>
@@ -213,7 +233,7 @@ export function ResumeSection() {
 
           {/* Right Live Role Spotlight Panel */}
           <div className="lg:col-span-8">
-            <div className="aurora-card-frame relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card/70 p-7 md:p-10">
+            <div className="aurora-card-frame glass-surface relative flex h-full flex-col justify-between rounded-2xl border p-7 md:p-10">
               <AnimatePresence mode="wait">
                 <motion.article
                   key={activeRole.id}
@@ -249,8 +269,8 @@ export function ResumeSection() {
                         </h3>
                       </div>
 
-                      <div className="shrink-0 border-t border-border/60 pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-                        <p className="font-display text-3xl tracking-tight text-foreground tabular-nums md:text-4xl">
+                      <div className="glass-surface-tint shrink-0 rounded-xl border px-4 py-3 md:px-5">
+                        <p className="font-display text-3xl tracking-tight text-secondary tabular-nums md:text-4xl">
                           {activeRole.impactMetric}
                         </p>
                         <p className="mt-1 max-w-[14rem] font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
@@ -360,7 +380,7 @@ export function ResumeSection() {
                           }
                           className={`min-h-[36px] rounded-lg border px-3.5 py-1.5 text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                             isSelected
-                              ? 'border-accent bg-accent/15 text-accent'
+                              ? 'border-foreground/25 bg-[hsl(var(--lime))] font-medium text-foreground'
                               : 'border-border bg-card/50 text-foreground/90 hover:border-primary/60 hover:bg-card'
                           }`}
                         >
@@ -382,7 +402,7 @@ export function ResumeSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                   transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-primary/40 bg-card/70 px-5 py-4"
+                  className="glass-surface-tint flex flex-wrap items-center justify-between gap-4 rounded-xl border px-5 py-4"
                 >
                   <div className="space-y-0.5">
                     <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
@@ -424,7 +444,7 @@ export function ResumeSection() {
           </div>
 
           {/* Right: Profile Statement, Education & Contact */}
-          <div className="space-y-8 rounded-2xl border border-border bg-card/40 p-7 lg:col-span-5">
+          <div className="glass-surface space-y-8 rounded-2xl border p-7 lg:col-span-5">
             <div className="space-y-3">
               <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
                 Designer Profile
@@ -497,10 +517,10 @@ export function ResumeSection() {
                   key={project.title}
                   type="button"
                   onClick={() => handleSelectRoleById(project.experienceId)}
-                  className={`aurora-card-frame group flex flex-col justify-between rounded-2xl border p-6 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`aurora-card-frame group flex flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     isLinkedActive
-                      ? 'border-accent/50 bg-card'
-                      : 'border-border bg-card/50 hover:bg-card'
+                      ? 'glass-surface-tint border-primary/55'
+                      : 'glass-surface'
                   }`}
                 >
                   <div>

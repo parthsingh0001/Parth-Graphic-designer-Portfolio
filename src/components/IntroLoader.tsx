@@ -106,15 +106,15 @@ export function IntroLoader({
                   },
                 }
           }
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-background px-6 py-8 md:px-12 md:py-10"
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-gradient-to-br from-[#EEF2FF] via-background to-[#EFFAD6]/80 px-6 py-8 md:px-12 md:py-10"
         >
           {/* Ambient subtle aurora glow */}
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden"
             aria-hidden="true"
           >
-            <div className="aurora-glow-violet absolute -left-24 -top-24 h-96 w-96 rounded-full blur-3xl opacity-50" />
-            <div className="aurora-glow-mint absolute -bottom-24 -right-24 h-96 w-96 rounded-full blur-3xl opacity-40" />
+            <div className="aurora-glow-violet absolute -left-24 -top-24 h-96 w-96 rounded-full blur-3xl opacity-80" />
+            <div className="aurora-glow-mint absolute -bottom-24 -right-24 h-96 w-96 rounded-full blur-3xl opacity-80" />
           </div>
 
           {/* Top bar with skip link */}
@@ -171,7 +171,7 @@ export function IntroLoader({
               <span aria-hidden="true" className="text-border">
                 /
               </span>
-              <span className="tabular-nums text-accent" aria-live="polite">
+              <span className="rounded-full bg-[hsl(var(--lime))] px-2 py-0.5 font-medium tabular-nums text-foreground" aria-live="polite">
                 {loadedCount}/2
               </span>
             </div>
@@ -191,7 +191,11 @@ export function IntroLoader({
                 className="font-display text-4xl tracking-tight text-foreground md:text-6xl"
               >
                 {introLoader.titlePrefix}
-                <span className="italic text-accent">
+                <span className="relative z-0 inline-block px-2 italic text-primary">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-1 -z-10 h-[34%] rounded-sm bg-[hsl(var(--lime))]"
+                  />
                   {introLoader.titleAccent}
                 </span>
               </motion.p>

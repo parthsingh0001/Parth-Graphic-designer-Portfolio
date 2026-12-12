@@ -55,7 +55,7 @@ export function AboutSection() {
           <div className="lg:col-span-5">
             <div
               data-slot={about.portraitSlotName}
-              className="group relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden rounded-2xl border border-border bg-card"
+              className="aurora-card-frame group relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden rounded-2xl border border-primary/20 bg-card shadow-[0_24px_60px_-20px_rgba(11,26,92,0.22)]"
             >
               {!imgError ? (
                 <img
@@ -63,7 +63,7 @@ export function AboutSection() {
                   alt={about.portraitAlt}
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}
-                  className="h-full w-full scale-[1.06] object-cover object-[50%_54%] brightness-[0.86] contrast-[1.06] saturate-[0.9] transition-transform duration-700 ease-editorial group-hover:scale-[1.1]"
+                  className="h-full w-full scale-[1.06] object-cover object-[50%_54%] brightness-100 contrast-[1.03] saturate-[0.98] transition-transform duration-700 ease-editorial group-hover:scale-[1.1]"
                 />
               ) : (
                 <div className="portrait-surface-mesh flex h-full w-full items-center justify-center p-6">
@@ -95,7 +95,7 @@ export function AboutSection() {
                       y2={b.cy}
                       stroke="currentColor"
                       strokeWidth="0.85"
-                      className="text-foreground/30 transition-colors duration-300 group-hover:text-accent/65"
+                      className="text-white/45 transition-colors duration-300 group-hover:text-[hsl(var(--lime)/0.85)]"
                       initial={prefersReducedMotion ? { opacity: 0.55 } : { pathLength: 0, opacity: 0.25 }}
                       whileInView={{ pathLength: 1, opacity: 0.65 }}
                       viewport={{ once: true, amount: 0.4 }}
@@ -115,7 +115,7 @@ export function AboutSection() {
                     cy={node.cy}
                     r={node.r}
                     fill="currentColor"
-                    className="text-accent"
+                    className="text-[hsl(var(--lime))]"
                     animate={
                       prefersReducedMotion
                         ? { opacity: 0.85 }
@@ -150,7 +150,13 @@ export function AboutSection() {
               {about.titleLineOne}
               <br />
               {about.titleLineTwoPrefix}
-              <span className="italic text-accent">{about.titleLineTwoAccent}</span>
+              <span className="relative z-0 inline-block px-1.5 italic text-primary">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-1 -z-10 h-[34%] rounded-sm bg-[hsl(var(--lime))]"
+                />
+                {about.titleLineTwoAccent}
+              </span>
               <br />
               {about.titleLineThree}
             </h2>
@@ -213,6 +219,8 @@ export function AboutSection() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {services.pillars.map((pillar, idx) => {
               const isHovered = hoveredPillar === pillar.number;
+              const isNavyCard = idx === 1;
+              const isPeriwinkleCard = idx === 2;
               return (
                 <motion.article
                   key={pillar.number}
@@ -226,32 +234,66 @@ export function AboutSection() {
                     delay: prefersReducedMotion ? 0 : idx * 0.08,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="aurora-card-frame flex flex-col justify-between rounded-2xl border border-border bg-card/70 p-7 transition-colors duration-300 hover:bg-card"
+                  className={`aurora-card-frame flex flex-col justify-between rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-0.5 ${
+                    isNavyCard
+                      ? 'glass-surface-navy text-secondary-foreground'
+                      : isPeriwinkleCard
+                        ? 'glass-surface-tint text-foreground'
+                        : 'glass-surface text-foreground'
+                  }`}
                 >
                   <div>
                     <div className="mb-8 flex items-center justify-between">
-                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent tabular-nums">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-medium uppercase tracking-[0.14em] tabular-nums ${
+                          isNavyCard
+                            ? 'bg-[hsl(var(--lime))] text-foreground'
+                            : isPeriwinkleCard
+                              ? 'bg-secondary text-secondary-foreground'
+                              : 'bg-primary/10 text-primary'
+                        }`}
+                      >
                         {pillar.number}
                       </span>
                       <span
                         aria-hidden="true"
                         className={`text-sm transition-transform duration-300 ${
-                          isHovered ? 'rotate-45 text-accent' : 'text-muted-foreground/50'
+                          isHovered
+                            ? isNavyCard
+                              ? 'rotate-45 text-[hsl(var(--lime))]'
+                              : 'rotate-45 text-primary'
+                            : isNavyCard
+                              ? 'text-white/50'
+                              : 'text-muted-foreground/50'
                         }`}
                       >
                         ✦
                       </span>
                     </div>
 
-                    <h4 className="font-display text-3xl tracking-tight text-foreground">
+                    <h4
+                      className={`font-display text-3xl tracking-tight ${
+                        isNavyCard ? 'text-white' : 'text-foreground'
+                      }`}
+                    >
                       {pillar.title}
                     </h4>
-                    <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                    <p
+                      className={`mt-2 font-mono text-[11px] uppercase tracking-[0.14em] ${
+                        isNavyCard ? 'text-[hsl(var(--lime))]' : 'text-primary'
+                      }`}
+                    >
                       {pillar.subtitle}
                     </p>
                   </div>
 
-                  <p className="mt-6 border-t border-border/60 pt-5 text-sm leading-relaxed text-muted-foreground md:text-base">
+                  <p
+                    className={`mt-6 border-t pt-5 text-sm leading-relaxed md:text-base ${
+                      isNavyCard
+                        ? 'border-white/15 text-white/80'
+                        : 'border-border/70 text-muted-foreground'
+                    }`}
+                  >
                     {pillar.description}
                   </p>
                 </motion.article>

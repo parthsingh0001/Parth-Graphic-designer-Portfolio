@@ -33,12 +33,18 @@ export function FaqSection() {
       <div className="editorial-container">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground md:text-[12px]">
+            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-secondary md:text-[12px]">
               {faq.eyebrow}
             </p>
             <h2 className="font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.02] tracking-tight text-foreground">
               {faq.titlePrefix}
-              <span className="italic text-accent">{faq.titleAccent}</span>
+              <span className="relative z-0 inline-block px-1.5 italic text-primary">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-1 -z-10 h-[34%] rounded-sm bg-[hsl(var(--lime))]"
+                />
+                {faq.titleAccent}
+              </span>
             </h2>
           </div>
 
@@ -60,12 +66,12 @@ export function FaqSection() {
                 <a
                   href="#contact"
                   onClick={handleScrollToContact}
-                  className="aurora-border-pill group inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full bg-card/70 px-5 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="group inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full bg-secondary px-5 py-2 text-sm font-medium text-secondary-foreground shadow-sm transition-colors hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span>{faq.closingCtaLabel}</span>
                   <ArrowDownRight
-                    className="h-4 w-4 text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                    strokeWidth={1.5}
+                    className="h-4 w-4 text-[hsl(var(--lime))] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                 </a>

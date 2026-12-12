@@ -96,15 +96,15 @@ export function Navbar() {
         }}
         className={`fixed inset-x-0 top-0 z-30 transition-colors duration-300 ${
           isScrolled
-            ? 'border-b border-border bg-card/70 backdrop-blur-md'
+            ? 'glass-surface border-b'
             : 'border-b border-transparent bg-transparent'
         }`}
       >
-        {/* 2px aurora scroll progress line */}
+        {/* 3px aurora scroll progress line */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX: scrollYProgress }}
-          className="h-[2px] w-full origin-left bg-aurora"
+          className="h-[3px] w-full origin-left bg-aurora"
         />
 
         <div className="editorial-container flex h-20 items-center justify-between gap-8">
@@ -115,7 +115,7 @@ export function Navbar() {
             aria-label={`${person.name} — Back to top`}
             className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap font-display text-2xl tracking-tight text-foreground transition-opacity duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <span>{person.monogram}</span>
+            <span className="text-[30px] font-bold">{person.monogram}</span>
             <span
               aria-hidden="true"
               className="text-xs text-accent opacity-0 transition-all duration-300 ease-editorial group-hover:rotate-45 group-hover:opacity-100"
@@ -136,10 +136,10 @@ export function Navbar() {
                 onClick={(e) => handleAnchorClick(e, item.href)}
                 className="group relative inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap text-sm font-normal text-foreground/90 transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                <span>{item.label}</span>
+                <span className="text-[16px]">{item.label}</span>
                 {typeof item.count === 'number' && (
                   <span
-                    className="ml-1 font-mono text-[10px] tabular-nums text-accent"
+                    className="ml-1.5 rounded-full bg-[hsl(var(--lime))] px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none tabular-nums text-foreground"
                     aria-label={`${item.count} projects`}
                   >
                     {String(item.count).padStart(2, '0')}
@@ -147,7 +147,7 @@ export function Navbar() {
                 )}
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-2 left-0 h-[1px] w-full origin-left scale-x-0 bg-foreground transition-transform duration-300 ease-editorial group-hover:scale-x-100"
+                  className="absolute bottom-2 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-primary transition-transform duration-300 ease-editorial group-hover:scale-x-100"
                 />
               </a>
             ))}
@@ -160,7 +160,7 @@ export function Navbar() {
                 <a
                   href={navigation.ctaHref}
                   onClick={(e) => handleAnchorClick(e, navigation.ctaHref)}
-                  className="aurora-border-pill inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-card/50 px-5 py-2 text-sm text-foreground transition-colors duration-200 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  className="inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors duration-200 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   {navigation.ctaLabel}
                 </a>
@@ -174,7 +174,7 @@ export function Navbar() {
                   type="button"
                   aria-label="Open navigation menu"
                   aria-expanded={mobileOpen}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card/50 text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background md:hidden"
+                  className="glass-pill inline-flex h-11 w-11 items-center justify-center rounded-full border text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background md:hidden"
                 >
                   <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                 </button>
@@ -232,7 +232,7 @@ export function Navbar() {
                     >
                       <span>{item.label}</span>
                       {typeof item.count === 'number' ? (
-                        <span className="font-mono text-xs tabular-nums text-accent">
+                        <span className="rounded-full bg-[hsl(var(--lime))] px-2 py-0.5 font-mono text-xs font-medium tabular-nums text-foreground">
                           {String(item.count).padStart(2, '0')}
                         </span>
                       ) : (
@@ -264,7 +264,7 @@ export function Navbar() {
                       onClick={(e) =>
                         handleAnchorClick(e, navigation.ctaHref, true)
                       }
-                      className="aurora-border-pill inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-card px-6 py-3 font-sans text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-primary px-6 py-3 font-sans text-base font-medium text-primary-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       {navigation.ctaLabel}
                     </a>

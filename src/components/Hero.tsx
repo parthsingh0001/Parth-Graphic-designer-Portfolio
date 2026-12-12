@@ -71,7 +71,7 @@ export function Hero({ onPortraitReady }: HeroProps) {
       ref={heroRef}
       onMouseMove={handleHeroMouseMove}
       aria-label="Introduction"
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-28 pb-10 md:pt-32 md:pb-12"
+      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-gradient-to-br from-[#EEF2FF] via-background to-[#F1F9CF]/65 pt-28 pb-10 md:pt-32 md:pb-12"
     >
       {/* Interactive constellation & aurora wave background canvas */}
       <HeroBackgroundCanvas containerRef={heroRef} />
@@ -88,7 +88,7 @@ export function Hero({ onPortraitReady }: HeroProps) {
               ? undefined
               : { x: smoothCursorX, y: smoothCursorY }
           }
-          className="aurora-glow-violet absolute -top-32 right-[12%] h-[28rem] w-[28rem] rounded-full blur-3xl opacity-60"
+          className="aurora-glow-violet absolute -top-28 right-[8%] h-[30rem] w-[30rem] rounded-full blur-3xl opacity-85"
         />
         <motion.div
           style={
@@ -96,7 +96,7 @@ export function Hero({ onPortraitReady }: HeroProps) {
               ? undefined
               : { x: smoothCursorX, y: smoothCursorY }
           }
-          className="aurora-glow-mint absolute bottom-[8%] right-[6%] h-[24rem] w-[24rem] rounded-full blur-3xl opacity-45"
+          className="aurora-glow-mint absolute bottom-[6%] right-[4%] h-[26rem] w-[26rem] rounded-full blur-3xl opacity-80"
         />
       </motion.div>
 
@@ -127,7 +127,7 @@ export function Hero({ onPortraitReady }: HeroProps) {
                   delay: prefersReducedMotion ? 0 : 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="block"
+                className="block text-[116px] font-bold"
               >
                 {hero.headlineLineOne}
               </motion.span>
@@ -144,10 +144,14 @@ export function Hero({ onPortraitReady }: HeroProps) {
                   delay: prefersReducedMotion ? 0 : 0.16,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="block"
+                className="block text-[116px] font-bold"
               >
                 {hero.headlineLineTwoPrefix}
-                <span className="italic text-accent">
+                <span className="relative z-0 inline-block px-2 italic text-primary">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-2 -z-10 h-[36%] rounded-sm bg-[hsl(var(--lime))]"
+                  />
                   {hero.headlineLineTwoAccent}
                 </span>
               </motion.span>
@@ -184,18 +188,18 @@ export function Hero({ onPortraitReady }: HeroProps) {
                   e.preventDefault();
                   handleScrollTo(hero.primaryCtaHref);
                 }}
-                className="aurora-border-pill group inline-flex min-h-[48px] shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-card/80 px-6 py-3 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="group inline-flex min-h-[48px] shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-secondary px-6 py-3 text-sm font-medium text-secondary-foreground shadow-[0_14px_30px_-10px_rgba(11,26,92,0.42)] transition-colors duration-200 hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <span>{hero.primaryCtaLabel}</span>
                 <ArrowDownRight
-                  className="h-4 w-4 text-accent transition-transform duration-200 ease-editorial group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                  strokeWidth={1.5}
+                  className="h-4 w-4 text-[hsl(var(--lime))] transition-transform duration-200 ease-editorial group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  strokeWidth={1.75}
                   aria-hidden="true"
                 />
               </a>
             </Magnetic>
 
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="glass-pill rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-secondary">
                 {person.tagline[0]} {person.tagline[1]}
               </span>
             </motion.div>
@@ -227,18 +231,20 @@ export function Hero({ onPortraitReady }: HeroProps) {
                       onMouseEnter={() => setActiveDiscipline(idx)}
                       onFocus={() => setActiveDiscipline(idx)}
                       onClick={() => setActiveDiscipline(idx)}
-                      className={`inline-flex min-h-[32px] items-center gap-1.5 whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                      className={`inline-flex min-h-[32px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                         isActive
-                          ? 'text-foreground'
-                          : 'text-muted-foreground hover:text-foreground/85'
+                          ? 'bg-[hsl(var(--lime))] font-medium text-foreground shadow-sm'
+                          : 'text-muted-foreground hover:text-primary'
                       }`}
                     >
                       {isActive && (
-                        <span aria-hidden="true" className="text-[10px] text-accent">
+                        <span aria-hidden="true" className="text-[10px] text-secondary">
                           ✦
                         </span>
                       )}
-                      <span>{discipline.name}</span>
+                      <span className={idx === 0 ? 'text-[12px] font-bold' : 'font-bold'}>
+                        {discipline.name}
+                      </span>
                     </button>
                     {idx < hero.disciplines.length - 1 && (
                       <span aria-hidden="true" className="text-border">
@@ -248,10 +254,10 @@ export function Hero({ onPortraitReady }: HeroProps) {
                   </span>
                 );
               })}
-              <span aria-hidden="true" className="text-accent">
+              <span aria-hidden="true" className="text-primary">
                 ✦
               </span>
-              <span className="text-foreground/90">{person.location}</span>
+              <span className="font-bold text-secondary">{person.location}</span>
             </div>
 
             {/* Interactive 1-line discipline preview note */}
@@ -296,7 +302,7 @@ export function Hero({ onPortraitReady }: HeroProps) {
               >
                 ✦
               </motion.span>
-              <span>{hero.scrollCueLabel}</span>
+              <span className="font-bold">{hero.scrollCueLabel}</span>
             </button>
           </Magnetic>
         </div>
