@@ -264,7 +264,7 @@ export const portfolioContent: PortfolioContent = {
           'Distinctive marks, bespoke typography, and calm visual worlds built to endure.',
       },
       {
-        name: 'Editorial Systems',
+        name: 'Graphics Designer',
         summary:
           'Structured grids, print-inspired rhythm, and expressive hierarchy across screens.',
       },

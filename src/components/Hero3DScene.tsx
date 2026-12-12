@@ -124,7 +124,7 @@ const DISCIPLINE_POSES: Array<{
   nibTilt: number;
 }> = [
   { rx: 0.14, ry: -0.25, fanSpread: 1.0, nibTilt: 0.36 }, // Brand Identity
-  { rx: -0.1, ry: 0.45, fanSpread: 1.35, nibTilt: 0.18 }, // Editorial Systems
+  { rx: -0.1, ry: 0.45, fanSpread: 1.35, nibTilt: 0.18 }, // Graphics Designer
   { rx: 0.24, ry: -0.68, fanSpread: 1.18, nibTilt: 0.52 }, // Art Direction
   { rx: -0.16, ry: 0.85, fanSpread: 1.48, nibTilt: 0.28 }, // Digital Design
 ];
